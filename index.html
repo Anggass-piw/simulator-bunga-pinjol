@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulator Bunga Pinjol</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Simulator Bunga Pinjol vs Bank</h1>
+      <p>Hitung cicilan flat, bunga efektif tahunan (APR), dan total biaya pinjaman.</p>
+    </header>
+    <section class="grid">
+      <form id="loan-form" class="card">
+        <h2>Data Pinjaman</h2>
+        <label>Jumlah pinjaman (Rp) <input type="number" id="principal" value="5000000" min="100000" step="100000"></label>
+        <label>Tenor (bulan) <input type="number" id="tenor" value="6" min="1" max="60" step="1"></label>
+        <label>Bunga flat per bulan (%) <input type="number" id="flatRate" value="2.5" min="0" max="20" step="0.1"></label>
+        <label>Biaya admin (% dari pokok) <input type="number" id="adminFee" value="5" min="0" max="30" step="0.5"></label>
+        <label>Biaya layanan per bulan (%) <input type="number" id="serviceFee" value="0" min="0" max="10" step="0.1"></label>
+        <button type="submit">Hitung</button>
+        <p class="muted">Perbandingan memakai asumsi bank: bunga flat 1,1%/bulan tanpa biaya admin.</p>
+      </form>
+      <section class="card">
+        <h2>Hasil Simulasi</h2>
+        <div id="summary" class="summary"></div>
+        <canvas id="chart" width="540" height="300"></canvas>
+        <div id="details" class="details"></div>
+      </section>
+    </section>
+  </main>
+  <script src="js/amortization.js"></script>
+  <script src="js/effectiveRate.js"></script>
+  <script src="js/comparisonChart.js"></script>
+</body>
+</html>
